@@ -202,3 +202,20 @@ button, input, select, textarea {
   .resa-confirm-grid { grid-template-columns: 1fr !important; }
   .resa-confirm-actions button { width: 100%; }
 }
+
+@media (max-width: 1024px) {
+  .home-soiree { padding: 0 32px 60px !important; }
+  .home-soiree-grid, .home-soiree-strip { grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
+}
+@media (max-width: 760px) {
+  .home-soiree { padding: 0 20px 48px !important; }
+  .home-soiree-strip > div { height: 170px !important; }
+}
+
+@media (max-width: 1024px) {
+  .carte-strip { grid-template-columns: repeat(2,1fr) !important; padding: 20px 32px 0 !important; }
+}
+@media (max-width: 760px) {
+  .carte-strip { padding: 16px 20px 0 !important; }
+  .carte-strip > div { height: 130px !important; }
+}

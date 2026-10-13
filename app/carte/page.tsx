@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { S } from '@/lib/tokens';
 import { MENU, WINES, type DietTag, type MenuCat } from '@/lib/menu-data';
 import { Reveal } from '@/components/Anim';
+import Photo from '@/components/Photo';
 
 const CATS = [
   { id: 'tout', label: 'Tout' },
@@ -42,6 +43,14 @@ const kicker = (c: string): React.CSSProperties => ({
   textTransform: 'uppercase',
   color: c,
 });
+
+const STRIP = [
+  { src: '/img/charcuterie.jpg', alt: 'Planche de charcuteries et cornichons', tag: 'à partager' },
+  { src: '/img/legumes.jpg', alt: 'Légumes rôtis en terrine', tag: 'légumes' },
+  { src: '/img/chef.jpg', alt: 'Dressage de l’épaule d’agneau', tag: 'cuisine' },
+  { src: '/img/poire.jpg', alt: 'Poire pochée', tag: 'dessert' },
+  { src: '/img/orange.jpg', alt: 'Vin orange nature et bougie', tag: 'cave' },
+];
 
 export default function CartePage() {
   const router = useRouter();
@@ -104,6 +113,13 @@ export default function CartePage() {
           <span style={{ ...kicker(S.gold), fontSize: 12 }}>Mardi 2 juin</span>
         </div>
       </div>
+
+      {/* en images */}
+      <Reveal stagger={0.08} className="carte-strip" style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 14, padding: '28px 56px 0' }}>
+        {STRIP.map((x) => (
+          <Photo key={x.tag} from="#2E4536" to="#0E1813" src={x.src} alt={x.alt} tag={x.tag} style={{ height: 170, borderRadius: 4 }} />
+        ))}
+      </Reveal>
 
       {/* filter bar */}
       <div

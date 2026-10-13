@@ -4,7 +4,21 @@ import { useRouter } from 'next/navigation';
 import Photo from '@/components/Photo';
 import { Reveal, Parallax, CountUp } from '@/components/Anim';
 import { S } from '@/lib/tokens';
-import { PHOTOS } from '@/lib/photos';
+import { PHOTOS, LOCAL, ICONS } from '@/lib/photos';
+
+const SOIREE = [
+  { icon: ICONS.verre, title: 'Vins vivants', text: 'Plus de 60 références nature, au verre dès 7 €. Rouge, blanc, orange, pétillant.' },
+  { icon: ICONS.planche, title: 'À partager', text: 'Des assiettes pensées pour la table entière. Plus on est de fourchettes, mieux c’est.' },
+  { icon: ICONS.cocotte, title: 'Cuisson lente', text: 'L’épaule d’agneau braisée sept heures, signature de la maison.' },
+  { icon: ICONS.emporter, title: 'À emporter', text: 'Une bouteille, un plat : commandez en click & collect, retirez au bar.' },
+];
+
+const STRIP = [
+  { src: LOCAL.verre, alt: 'Vin orange versé dans un verre', tag: 'au verre' },
+  { src: LOCAL.fromages, alt: 'Plateau de fromages affinés et miel', tag: 'fromages' },
+  { src: LOCAL.bouchon, alt: 'Ouverture d’une bouteille de vin nature', tag: 'cave' },
+  { src: LOCAL.trinquer, alt: 'Deux verres qui trinquent au bar', tag: 'santé' },
+];
 
 const kicker = (c: string): React.CSSProperties => ({
   fontSize: 12.5,
@@ -242,7 +256,7 @@ export default function HomePage() {
               <Photo
                 from="#3A5240"
                 to="#1C2B22"
-                src={PHOTOS.cave}
+                src={LOCAL.cave}
                 alt="Bouteilles dans la cave"
                 tag="cave"
                 style={{ height: '100%', width: '100%' }}
@@ -252,9 +266,9 @@ export default function HomePage() {
               <Photo
                 from="#D8B45E"
                 to="#A9803A"
-                src={PHOTOS.table}
-                alt="Mise en place en cuisine"
-                tag="cuisine"
+                src={LOCAL.partage}
+                alt="Assiettes à partager sur table en bois"
+                tag="à partager"
                 dark
                 style={{ height: '100%', width: '100%' }}
               />
@@ -314,6 +328,24 @@ export default function HomePage() {
         </Reveal>
       </div>
 
+      {/* la soirée */}
+      <div id="soiree" className="home-soiree" style={{ padding: '0 56px 76px' }}>
+        <Reveal stagger={0.12} className="home-soiree-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 36 }}>
+          {SOIREE.map((x) => (
+            <div key={x.title} style={{ background: S.forest, borderRadius: 4, padding: '30px 26px' }}>
+              <img src={x.icon} alt="" width={52} height={52} loading="lazy" style={{ width: 52, height: 52 }} />
+              <div style={{ fontSize: 19, fontWeight: 600, color: S.cream, marginTop: 18, letterSpacing: '-0.01em' }}>{x.title}</div>
+              <p style={{ fontSize: 14.5, lineHeight: 1.6, color: S.muted, margin: '8px 0 0' }}>{x.text}</p>
+            </div>
+          ))}
+        </Reveal>
+        <Reveal stagger={0.1} className="home-soiree-strip" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginTop: 16 }}>
+          {STRIP.map((x) => (
+            <Photo key={x.tag} from="#2E4536" to="#0E1813" src={x.src} alt={x.alt} tag={x.tag} style={{ height: 240, borderRadius: 4 }} />
+          ))}
+        </Reveal>
+      </div>
+
       {/* réservation */}
       <Reveal
         className="home-cta"
@@ -367,21 +399,7 @@ export default function HomePage() {
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="23" fill="none" stroke={S.gold} strokeWidth="1.2" />
-              <text
-                x="24"
-                y="31"
-                textAnchor="middle"
-                fontFamily="Bricolage Grotesque, system-ui, sans-serif"
-                fontSize="22"
-                fontWeight="600"
-                fill={S.gold}
-              >
-                S
-              </text>
-            </svg>
-            <span style={{ fontSize: 20, fontWeight: 500, color: S.cream }}>Séraphine</span>
+            <img src="/logo.png" alt="Séraphine" style={{ height: 40, width: 'auto', display: 'block' }} />
           </div>
           <p style={{ fontSize: 14, marginTop: 14, maxWidth: 290, lineHeight: 1.6, color: S.muted }}>
             Cantine du soir &amp; bar à vins. Le 11ᵉ, à la nuit tombée.
@@ -477,16 +495,15 @@ export default function HomePage() {
         >
           <span>© 2026 Séraphine — Tous droits réservés</span>
           <span>
-            Conçu &amp; développé par{' '}
+            Site créé par{' '}
             <a
-              href="https://neuraweb.tech"
+              href="https://neuraweb.fr"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: S.gold, textDecoration: 'none', fontWeight: 600 }}
             >
-              NeuraWeb
+              NeuraWeb.fr
             </a>
-            {' '}— web, automatisation &amp; intégration IA
           </span>
         </div>
       </footer>

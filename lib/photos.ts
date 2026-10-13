@@ -13,3 +13,29 @@ export const PHOTOS = {
   // salle de restaurant
   salle: U('1517248135467-4c7edcad34c4', 900),
 } as const;
+
+// Vignettes générées (petits formats) — /public/img
+export const LOCAL = {
+  agneau: '/img/agneau.jpg',
+  verre: '/img/verre.jpg',
+  cave: '/img/cave.jpg',
+  partage: '/img/partage.jpg',
+  fromages: '/img/fromages.jpg',
+  bouchon: '/img/bouchon.jpg',
+  bougie: '/img/bougie.jpg',
+  trinquer: '/img/trinquer.jpg',
+  ardoise: '/img/ardoise.jpg',
+} as const;
+
+// Pictogrammes monoline or sur fond forêt — /public/icons
+export const ICONS = {
+  verre: '/icons/verre.png',
+  bouteille: '/icons/bouteille.png',
+  tireBouchon: '/icons/tire-bouchon.png',
+  planche: '/icons/planche.png',
+  cocotte: '/icons/cocotte.png',
+  raisin: '/icons/raisin.png',
+  horloge: '/icons/horloge.png',
+  adresse: '/icons/adresse.png',
+  emporter: '/icons/emporter.png',
+} as const;

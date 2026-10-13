@@ -53,23 +53,7 @@ export default function Nav() {
           onClick={() => setOpen(false)}
           style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 12 }}
         >
-          <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="23" fill="none" stroke={S.gold} strokeWidth="1.2" />
-            <text
-              x="24"
-              y="31"
-              textAnchor="middle"
-              fontFamily="Bricolage Grotesque, system-ui, sans-serif"
-              fontSize="22"
-              fontWeight="600"
-              fill={S.gold}
-            >
-              S
-            </text>
-          </svg>
-          <span style={{ fontSize: 20, fontWeight: 500, letterSpacing: '-0.02em', color: S.cream }}>
-            Séraphine
-          </span>
+          <img src="/logo.png" alt="Séraphine" style={{ height: 34, width: 'auto', display: 'block' }} />
         </Link>
 
         <div className="nav-links">
